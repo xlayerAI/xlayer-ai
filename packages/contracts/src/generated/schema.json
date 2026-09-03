@@ -1,0 +1,277 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://xlayer.ai/contracts/event-log.schema.json",
+  "title": "XLayer Coordinator Event Log Envelope",
+  "type": "object",
+  "required": [
+    "seq",
+    "missionId",
+    "type",
+    "actor",
+    "category",
+    "payload",
+    "at"
+  ],
+  "properties": {
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "missionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "MissionOpened",
+        "MissionCancelled",
+        "MissionCompleted",
+        "TaskAuthorized",
+        "TaskBlocked",
+        "TaskReady",
+        "LeaseGranted",
+        "LeaseExpired",
+        "LeaseRevoked",
+        "ResourceClaimGranted",
+        "ResourceClaimReleased",
+        "DispatchGranted",
+        "BarrierCohortGranted",
+        "BarrierReleased",
+        "BarrierCohortAborted",
+        "ProposalAccepted",
+        "ProposalRejected",
+        "TaskCompleted",
+        "TaskFailed",
+        "TaskCancelled",
+        "GraphDelta",
+        "WorldModelDelta",
+        "CapabilityGranted",
+        "ChainStep",
+        "ValidatorVerdict",
+        "SolverObservation",
+        "SolverProgress",
+        "SolverProposal",
+        "SolverDebrief",
+        "SolverFailure",
+        "ModelInvocationAudit",
+        "ProjectionCheckpoint"
+      ]
+    },
+    "actor": {
+      "type": "string",
+      "enum": [
+        "coordinator",
+        "solver-ingress",
+        "system"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "control-plane",
+        "ingress",
+        "audit",
+        "lifecycle"
+      ]
+    },
+    "idempotencyKey": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "at": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "eventCatalog": {
+      "MissionOpened": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "MissionCancelled": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "MissionCompleted": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "TaskAuthorized": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "TaskBlocked": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "TaskReady": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "LeaseGranted": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "LeaseExpired": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "LeaseRevoked": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "ResourceClaimGranted": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "ResourceClaimReleased": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "DispatchGranted": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "BarrierCohortGranted": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "BarrierReleased": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "BarrierCohortAborted": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "ProposalAccepted": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "ProposalRejected": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "TaskCompleted": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "TaskFailed": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "TaskCancelled": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "GraphDelta": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "WorldModelDelta": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "CapabilityGranted": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "ChainStep": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "ValidatorVerdict": {
+        "actor": "coordinator",
+        "category": "control-plane"
+      },
+      "SolverObservation": {
+        "actor": "solver-ingress",
+        "category": "ingress"
+      },
+      "SolverProgress": {
+        "actor": "solver-ingress",
+        "category": "ingress"
+      },
+      "SolverProposal": {
+        "actor": "solver-ingress",
+        "category": "ingress"
+      },
+      "SolverDebrief": {
+        "actor": "solver-ingress",
+        "category": "ingress"
+      },
+      "SolverFailure": {
+        "actor": "solver-ingress",
+        "category": "ingress"
+      },
+      "ModelInvocationAudit": {
+        "actor": "coordinator",
+        "category": "audit"
+      },
+      "ProjectionCheckpoint": {
+        "actor": "system",
+        "category": "lifecycle"
+      }
+    },
+    "enums": {
+      "ActorKind": [
+        "coordinator",
+        "solver-ingress",
+        "system"
+      ],
+      "EventCategory": [
+        "control-plane",
+        "ingress",
+        "audit",
+        "lifecycle"
+      ],
+      "TaskStatus": [
+        "DRAFTED",
+        "AUTHORIZED",
+        "READY",
+        "DISPATCH_GRANTED",
+        "RUNNING",
+        "PROPOSED",
+        "COMPLETED",
+        "FAILED",
+        "BLOCKED",
+        "CANCELLED",
+        "EXPIRED"
+      ],
+      "ResourceMode": [
+        "SHARED_READ",
+        "EXCLUSIVE_WRITE",
+        "COORDINATED_BARRIER"
+      ],
+      "ModelCapability": [
+        "text-generation",
+        "tool-use",
+        "vision",
+        "long-context",
+        "reasoning",
+        "code"
+      ],
+      "BarrierFailureMode": [
+        "CANCEL_COHORT",
+        "FAIL_CLOSED"
+      ],
+      "BlockReason": [
+        "MODEL_PROFILE_MISSING",
+        "MODEL_PROFILE_INCOMPATIBLE",
+        "BACKEND_UNAVAILABLE",
+        "RESOURCE_UNAVAILABLE",
+        "AUTHORITY_STALE",
+        "DEPENDENCY_UNSATISFIED",
+        "BARRIER_UNADMITTED"
+      ]
+    }
+  }
+}

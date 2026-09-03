@@ -1,0 +1,45 @@
+{
+  "name": "@xlayer/coordinator-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "contract:type-tests": "tsc -p packages/contracts/type-tests/tsconfig.json --noEmit",
+    "codegen": "node scripts/codegen.mjs",
+    "codegen:check": "node scripts/codegen.mjs --check",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:model-conformance": "vitest run model-conformance",
+    "scan:providers": "node scripts/scan-provider-branches.mjs",
+    "scan:secrets": "node scripts/scan-secrets.mjs",
+    "verify:xlayer-hashes": "node scripts/verify-xlayer-hashes.mjs",
+    "verify:main": "node scripts/verify-main.mjs",
+    "verify:scope": "node scripts/verify-scope.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.13.0",
+    "@types/node": "^22.7.0",
+    "eslint": "^9.13.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.11.0",
+    "vite-tsconfig-paths": "^5.1.4",
+    "vitest": "^3.2.4"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ],
+    "overrides": {
+      "vite": "^6.4.3",
+      "esbuild": "^0.25.10"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "moduleDetection": "force",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": false,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "declaration": false,
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "types": ["node"],
+    "paths": {
+      "@xlayer/contracts": ["./packages/contracts/src/index.ts"],
+      "@xlayer/contracts/*": ["./packages/contracts/src/*"],
+      "@xlayer/execution-ports": ["./packages/execution-ports/src/index.ts"],
+      "@xlayer/context-builder": ["./packages/context-builder/src/index.ts"],
+      "@xlayer/global-state": ["./packages/global-state/src/index.ts"],
+      "@xlayer/state-projector": ["./services/state-projector/src/index.ts"],
+      "@xlayer/coordinator": ["./services/coordinator/src/index.ts"],
+      "@xlayer/solver": ["./runtimes/solver/src/index.ts"],
+      "@xlayer/coordinator-service": ["./apps/coordinator-service/src/index.ts"]
+    }
+  }
+}
