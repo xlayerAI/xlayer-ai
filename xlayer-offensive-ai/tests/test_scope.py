@@ -21,9 +21,7 @@ def test_allows_exact_host_without_network_in_plan_mode() -> None:
 
 
 def test_allows_explicit_wildcard_subdomain() -> None:
-    decision = ScopeEngine(policy()).evaluate(
-        Target("https://api.lab.example"), resolve_dns=False
-    )
+    decision = ScopeEngine(policy()).evaluate(Target("https://api.lab.example"), resolve_dns=False)
     assert decision.allowed
 
 
@@ -39,9 +37,7 @@ def test_denies_host_outside_scope() -> None:
 
 
 def test_denies_unlisted_port() -> None:
-    decision = ScopeEngine(policy()).evaluate(
-        Target("https://example.com:8443"), resolve_dns=False
-    )
+    decision = ScopeEngine(policy()).evaluate(Target("https://example.com:8443"), resolve_dns=False)
     assert not decision.allowed
 
 

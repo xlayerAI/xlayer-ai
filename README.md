@@ -241,7 +241,7 @@ production platform is already implemented.
 | Area | Present in this repository | Target state |
 | --- | --- | --- |
 | Authorization | Scope policy, fail-closed checks, request budgets, tests | Signed policies, capability tokens, multi-tenant controls |
-| Coordinator | Deterministic lifecycle and event-driven scaffold | Model-driven global planning, hypothesis management, mutation, chaining |
+| Coordinator | Deterministic lifecycle and event-driven control contracts | Model-driven global planning, hypothesis management, mutation, chaining |
 | Dual graphs | In-memory Asset Graph, Exploration Graph, cross-graph context contracts | Durable distributed graph store and replay |
 | Solvers | Typed tasks/results and lifecycle manager with guaranteed retirement | Dynamic parallel Solver generation in isolated tasks |
 | Attack Machine | Typed execution contract | Disposable micro-VM provisioning and evidence export |
@@ -252,7 +252,7 @@ production platform is already implemented.
 | XIC research | Configuration, data collection, tokenizer assets, interfaces | Reproducible post-training, evaluation, inference, Coordinator integration |
 | Website | React/Flask prototype | Authenticated enterprise product surface |
 
-Public documentation separates the implemented foundation from the intended production
+Public documentation separates the implemented engineering contracts from the intended production
 architecture so the direction is clear without presenting roadmap capabilities as completed
 code.
 
@@ -270,9 +270,9 @@ code.
 │   │   ├── model_routing/     # Single, dual, policy, switching, fallback routing
 │   │   ├── solvers/           # Ephemeral Solver task and lifecycle contracts
 │   │   ├── validation/        # Evidence, replay verdict, Finding proof gate
-│   │   ├── orchestrator.py    # Current Coordinator foundation
+│   │   ├── orchestrator.py    # Current deterministic Coordinator loop
 │   │   ├── scope.py           # Fail-closed authorization engine
-│   │   └── event_bus.py       # Event-driven control-plane foundation
+│   │   └── event_bus.py       # Current event-driven control plane
 │   ├── tests/                  # Scope, orchestration, graph, Solver, validation tests
 │   ├── docs/                   # Detailed architecture and post-training plan
 │   └── examples/               # Local-only scope and demo server
@@ -280,7 +280,7 @@ code.
 └── xlayer-ai-website/           # React/Flask product prototype
 ```
 
-## Run the current foundation
+## Run the current implementation
 
 Requires Python 3.12 or newer.
 
@@ -296,21 +296,6 @@ pytest
 See [XLayer Offensive AI](xlayer-offensive-ai/README.md),
 [Architecture](xlayer-offensive-ai/docs/ARCHITECTURE.md), and
 [Model Post-Training Plan](xlayer-offensive-ai/docs/MODEL_POST_TRAINING.md).
-
-## Industry reference and XLayer differentiation
-
-XBOW publicly describes a product pattern based on live mapping, a central coordinator,
-short-lived focused agents, a steerable headless browser, parallel adaptive attacks, and
-independent validators. Those public materials are useful industry references for autonomous
-pentesting architecture:
-
-- [XBOW platform](https://xbow.com/platform)
-- [XBOW result interpretation](https://docs.xbow.com/console/guidance/interpreting-results/)
-
-XLayer's architecture is independently designed around the same core operational truth—adaptive
-offensive work requires orchestration and proof, not a scanner wrapper—while adding explicit
-Dual Graph Memory, provider-neutral model routing, per-task micro-VM lifecycle contracts, and a
-Coordinator Global View that joins reasoning, execution, browser, budgets, and evidence.
 
 ## Responsible use
 
