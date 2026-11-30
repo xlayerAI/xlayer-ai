@@ -18,7 +18,7 @@ jobs:
         run: |
           tar -xzf xlayer-bootstrap.tar.gz
           rm xlayer-bootstrap.tar.gz
-          rm .github/workflows/bootstrap-xlayer.yml
+          rm .github/workflows/offensive-ai-ci.yml
       - name: Verify Python sources
         run: python -m compileall -q xlayer-offensive-ai/src xlayer-offensive-ai/tests
       - name: Commit active project
