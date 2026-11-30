@@ -1,0 +1,30 @@
+name: Bootstrap XLayer Offensive AI
+
+on:
+  push:
+    paths:
+      - ".github/workflows/bootstrap-xlayer.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install project files
+        run: |
+          tar -xzf xlayer-bootstrap.tar.gz
+          rm xlayer-bootstrap.tar.gz
+          rm .github/workflows/bootstrap-xlayer.yml
+      - name: Verify Python sources
+        run: python -m compileall -q xlayer-offensive-ai/src xlayer-offensive-ai/tests
+      - name: Commit active project
+        run: |
+          git config user.name "xlayerAI"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "feat: launch XLayer Offensive AI research scaffold"
+          git push
