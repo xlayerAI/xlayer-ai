@@ -9,6 +9,7 @@ description = "Scope-bound event-driven infrastructure for authorized autonomous
 readme = "README.md"
 requires-python = ">=3.12"
 authors = [{ name = "Sandesh Poudel" }]
+dependencies = ["websockets>=16,<18"]
 classifiers = [
   "Development Status :: 2 - Pre-Alpha",
   "Intended Audience :: Science/Research",

@@ -182,7 +182,7 @@ from production integrations that remain under development.
 | Solvers | Concurrent bounded supervisor, typed results, leases, timeout, retirement | Distributed ephemeral agent processes |
 | Attack Machine | Authorized request/result contracts | Scheduler, JIT tools, execution and artifact services |
 | Micro-VM | Validated lease and lifecycle state machine | Strong isolation backend and scoped egress |
-| Browser | Typed context, capture, state-delta, and replay contracts | Custom Chromium/direct-CDP runtime |
+| Browser | Direct-CDP transport, isolated contexts, state/network/DOM/screenshot capture, replay artifacts | Custom Chromium build and proxy-enforced egress |
 | Model routing | Role/capability routing, telemetry, circuit breaker, fallback, runtime switch | Quality and residency-aware routing |
 | Validation | Separate-identity async validation, deadline, validator evidence, Finding proof gate | Distributed replay service and continuous retest |
 | Scheduling | Information-gain ranking, atomic budgets, renewable task leases | Distributed priority queues and reservation service |

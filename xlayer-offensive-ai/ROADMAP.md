@@ -44,14 +44,14 @@
 - [ ] Per-task micro-VM runner
 - [ ] Scope-enforcing egress proxy
 - [x] Fail-closed execution gateway for scope, lease, revision, and budget checks
-- [ ] Browser/CDP observation worker
+- [x] Direct-CDP WebSocket transport and isolated browser observation runtime
 - [ ] API workflow worker
 - [ ] Cloud configuration worker
 - [x] Short-lived signed worker capability tokens
 - [ ] Short-lived secret broker and delivery channel
 - [ ] Attack Machine scheduler and just-in-time tool build service
 - [ ] Custom Chromium runtime using direct CDP
-- [ ] Identity-isolated browser contexts and deterministic replay traces
+- [x] Identity-isolated browser contexts and deterministic replay artifacts
 
 ## Next — Adaptive reasoning and model operations
 

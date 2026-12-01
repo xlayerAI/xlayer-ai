@@ -1,5 +1,18 @@
 # XLayer Steerable Browser
 
+## Executable runtime
+
+The repository now includes a multiplexed direct-CDP WebSocket client, an ephemeral headless
+Chromium launcher, and an isolated observation runtime. The runtime creates a fresh browser
+context and page target, enables Page/Runtime/Network/Log domains, rechecks every navigation and
+network origin, and captures canonical before/after storage state, cookies, network events, DOM
+snapshot, screenshot, state delta, and replay-command artifacts in the content-addressed store.
+
+The launcher discovers Chromium's randomly assigned debugging endpoint from `DevToolsActivePort`.
+The runtime refuses an origin outside the context allowlist before navigation and while processing
+CDP navigation/network events. A scope-enforcing network proxy remains required for a production
+hard egress boundary because event-time rejection cannot prevent the first packet of a redirect.
+
 The Steerable Browser is an AI-native Chromium runtime controlled through direct Chrome DevTools
 Protocol (CDP). It is designed as an instrumented application runtime, not a screenshot-only
 automation layer.

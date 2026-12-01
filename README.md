@@ -245,7 +245,7 @@ production platform is already implemented.
 | Dual graphs | In-memory and SQLite Asset/Exploration stores, optimistic revisions, contradiction audit | Durable distributed graph service |
 | Solvers | Concurrent bounded supervisor, leases, timeouts, results, guaranteed retirement | Distributed ephemeral Solver processes in isolated tasks |
 | Attack Machine | Typed execution contract | Disposable micro-VM provisioning and evidence export |
-| Browser | Typed Steerable Browser contract | Custom Chromium/CDP runtime with identity isolation and replay |
+| Browser | Direct-CDP client, launcher, isolated context, state/network/DOM/screenshot/replay capture | Custom Chromium build and proxy-enforced egress |
 | Micro-VM isolation | Limits, lease/provider contracts, validated lifecycle | Production provisioning, scoped egress, sealing, artifact export |
 | Model routing | Single/dual/role policy, telemetry, circuit breaker, runtime fallback | Quality and residency-aware adaptive routing |
 | Validation | Separate-identity async validation, deadline, validator-owned evidence, Finding proof gate | Distributed replay, remediation, continuous retest |
