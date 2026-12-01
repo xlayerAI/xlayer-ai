@@ -33,8 +33,14 @@ class LaunchedChromium:
 
 
 class ChromiumLauncher:
-    def __init__(self, executable: str | None = None) -> None:
+    def __init__(
+        self,
+        executable: str | None = None,
+        *,
+        allow_no_sandbox: bool = False,
+    ) -> None:
         self.executable = executable or shutil.which("chromium") or shutil.which("google-chrome")
+        self.allow_no_sandbox = allow_no_sandbox
 
     async def launch(self, *, timeout_seconds: int = 10) -> LaunchedChromium:
         if self.executable is None:
@@ -48,13 +54,14 @@ class ChromiumLauncher:
             "--disable-default-apps",
             "--disable-extensions",
             "--disable-gpu",
+            "--disable-dev-shm-usage",
             "--no-default-browser-check",
             "--no-first-run",
             "--remote-debugging-port=0",
             f"--user-data-dir={profile.name}",
             "about:blank",
         ]
-        if os.geteuid() == 0:
+        if os.geteuid() == 0 or self.allow_no_sandbox:
             arguments.insert(1, "--no-sandbox")
         process = await asyncio.create_subprocess_exec(
             *arguments,

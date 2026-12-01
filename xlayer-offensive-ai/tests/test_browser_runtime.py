@@ -189,7 +189,7 @@ async def test_direct_cdp_runtime_captures_authorized_browser_state(tmp_path) ->
     artifacts = ContentAddressedArtifactStore(tmp_path / "artifacts")
 
     try:
-        launched = await ChromiumLauncher().launch()
+        launched = await ChromiumLauncher(allow_no_sandbox=True).launch(timeout_seconds=20)
         async with launched:
             runtime = DirectCDPBrowserRuntime(
                 BrowserContextSpec(
