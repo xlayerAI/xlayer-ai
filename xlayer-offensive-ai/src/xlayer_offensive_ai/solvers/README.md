@@ -30,3 +30,8 @@ durable results after the Solver process and its Attack Machine are gone.
 Independent hypotheses may create parallel Solvers. Shared state is coordinated through typed
 events and graph revisions, preventing isolated chat transcripts from becoming competing sources
 of truth.
+
+The local `SolverSupervisor` runs task executors under a concurrency semaphore, atomically reserves
+action/time/artifact budgets, acquires a single-owner renewable lease, enforces deadlines and usage
+limits, converts failed or timed-out work into structured blocked results, and always releases the
+lease and retires the Solver. A distributed supervisor must preserve these cleanup guarantees.

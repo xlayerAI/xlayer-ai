@@ -24,6 +24,9 @@ one of:
 Only a reproduced verdict with validator-owned evidence can compile into a Finding. Rejected or
 incomplete candidates return to the Coordinator as negative evidence or new investigation work.
 
-The current package implements the evidence, verdict, Finding, and proof-gate contracts. A
-production replay service, remediation generator, retest scheduler, and report renderer remain
-integration targets.
+The package also implements an async independent-validation runtime. It requires distinct producer
+and validator execution identities, enforces a deadline, validates the candidate and run lineage,
+requires newly collected validator-owned evidence for reproduction, converts failures into
+incomplete verdicts, and invokes the proof gate only for a valid reproduced result. A distributed
+replay worker, remediation generator, retest scheduler, and report renderer remain integration
+targets.

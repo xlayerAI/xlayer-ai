@@ -24,5 +24,7 @@ Rejected hypotheses remain useful negative evidence. They are not promoted into 
 - A validated state delta may promote a new fact into the Asset Graph.
 - Separate revision counters let the Coordinator detect exactly which view changed.
 
-The current implementation is an in-memory contract. The production adapter is intended to use
-a durable graph store plus an append-only event stream without changing these semantics.
+The repository includes both an in-memory contract and a durable SQLite adapter. The SQLite store
+uses independent per-mission Asset and Exploration revisions, rejects stale optimistic writes,
+requires referenced evidence and assets to exist, and records contradiction history separately
+from durable facts. A future distributed graph adapter must preserve the same semantics.

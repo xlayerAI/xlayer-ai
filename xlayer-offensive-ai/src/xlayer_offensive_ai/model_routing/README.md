@@ -12,8 +12,10 @@ a single model, a dual-model topology, or independent role assignments.
 ## Routing inputs
 
 The router evaluates role support, required capabilities, context window, tool support, enabled
-state, preferred routes, and ordered fallbacks. Production adapters can add health, latency,
-quality, cost, data residency, and provider availability without changing task schemas.
+state, runtime availability, preferred routes, and ordered fallbacks. The telemetry registry tracks
+success, latency, input/output tokens, and cost per model. Consecutive failures open a timed circuit
+breaker so routing moves to a compatible fallback and automatically retries the primary after its
+cooldown. Quality scoring and data-residency policy remain production integrations.
 
 ## Runtime switching
 

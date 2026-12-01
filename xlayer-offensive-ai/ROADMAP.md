@@ -19,32 +19,36 @@
 
 ## Next — Durable state and reproducible evaluation
 
-- [ ] Versioned task/observation JSON schemas
-- [ ] SQLite event store and deterministic replay
-- [ ] Lab registry with reset hooks
-- [ ] Evaluation runner and metric reports
-- [ ] Dataset manifest, provenance, licensing, and secret scanning
-- [ ] Persist and recover Coordinator Global View snapshots
-- [ ] Version every public task, event, evidence, and state-delta schema
+- [x] Versioned event, command, and observation JSON schemas
+- [x] SQLite event store and deterministic replay
+- [x] Lab registry with reset hooks
+- [x] Evaluation runner and metric reports
+- [x] Dataset manifest, provenance, licensing, integrity, and secret scanning
+- [x] Persist and recover Coordinator mission projection snapshots
+- [x] Fail closed on unsupported public schema versions
 
 ## Next — Event transport, graph storage, and scheduling
 
 - [ ] NATS JetStream adapter
-- [ ] Evidence graph with fact/hypothesis separation
-- [ ] Priority and information-gain scheduler
-- [ ] Request/concurrency budgets per engagement and worker
-- [ ] Artifact store with content hashes
-- [ ] Optimistic graph-revision checks and contradiction events
-- [ ] Distributed task reservation, lease renewal, and recovery
+- [x] Durable evidence graph with fact/hypothesis separation
+- [x] Priority and information-gain scheduler
+- [x] Atomic multi-resource budget reservations
+- [x] Artifact store with content hashes and verified reads
+- [x] Optimistic graph-revision checks and contradiction events
+- [x] Local task reservation, lease renewal, expiry, and recovery contract
+- [x] Concurrent ephemeral Solver supervisor with timeout and guaranteed retirement
+- [ ] Distributed task reservation, lease renewal, and recovery adapter
 
 ## Next — Isolated execution and browser runtime
 
 - [ ] Per-task micro-VM runner
 - [ ] Scope-enforcing egress proxy
+- [x] Fail-closed execution gateway for scope, lease, revision, and budget checks
 - [ ] Browser/CDP observation worker
 - [ ] API workflow worker
 - [ ] Cloud configuration worker
-- [ ] Worker capability tokens and short-lived secrets
+- [x] Short-lived signed worker capability tokens
+- [ ] Short-lived secret broker and delivery channel
 - [ ] Attack Machine scheduler and just-in-time tool build service
 - [ ] Custom Chromium runtime using direct CDP
 - [ ] Identity-isolated browser contexts and deterministic replay traces
@@ -56,7 +60,7 @@
 - [ ] Preference dataset for safe, efficient next-action selection
 - [ ] Held-out lab evaluation suite
 - [ ] Calibrated stopping and false-positive analysis
-- [ ] Planner/reasoner/executor/validator routing telemetry
+- [x] Planner/reasoner/executor/validator routing telemetry and circuit breaker
 - [ ] Runtime model-switch evaluation and state-transfer tests
 - [ ] Failure-driven mutation and multi-step capability-path planning
 
@@ -67,5 +71,6 @@
 - [ ] Human review queue and replay UI
 - [ ] Multi-tenant authorization and audit controls
 - [ ] Pilot only on explicitly authorized lab/customer environments
-- [ ] Independent replay workers with separate execution identities
+- [x] Local independent validation runtime with separate execution identities
+- [ ] Distributed independent replay workers
 - [ ] Continuous remediation verification and regression retesting

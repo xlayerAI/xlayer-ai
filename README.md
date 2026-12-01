@@ -240,15 +240,18 @@ production platform is already implemented.
 
 | Area | Present in this repository | Target state |
 | --- | --- | --- |
-| Authorization | Scope policy, fail-closed checks, request budgets, tests | Signed policies, capability tokens, multi-tenant controls |
-| Coordinator | Deterministic lifecycle and event-driven control contracts | Model-driven global planning, hypothesis management, mutation, chaining |
-| Dual graphs | In-memory Asset Graph, Exploration Graph, cross-graph context contracts | Durable distributed graph store and replay |
-| Solvers | Typed tasks/results and lifecycle manager with guaranteed retirement | Dynamic parallel Solver generation in isolated tasks |
+| Authorization | Scope engine, signed task/capability tokens, execution gateway, atomic budgets | Signed engagement policies, multi-tenant controls, secret broker |
+| Coordinator | Versioned event-sourced runtime, SQLite log, verified snapshots, crash recovery | Model-driven global planning, mutation, chaining, distributed scheduling |
+| Dual graphs | In-memory and SQLite Asset/Exploration stores, optimistic revisions, contradiction audit | Durable distributed graph service |
+| Solvers | Concurrent bounded supervisor, leases, timeouts, results, guaranteed retirement | Distributed ephemeral Solver processes in isolated tasks |
 | Attack Machine | Typed execution contract | Disposable micro-VM provisioning and evidence export |
 | Browser | Typed Steerable Browser contract | Custom Chromium/CDP runtime with identity isolation and replay |
 | Micro-VM isolation | Limits, lease/provider contracts, validated lifecycle | Production provisioning, scoped egress, sealing, artifact export |
-| Model routing | Single, dual, role-policy, runtime switch, fallback decisions | Health, quality, latency, cost, residency-aware adaptive routing |
-| Validation | Evidence bundle, verdict, and Finding proof gate | Independent replay service, remediation, continuous retest |
+| Model routing | Single/dual/role policy, telemetry, circuit breaker, runtime fallback | Quality and residency-aware adaptive routing |
+| Validation | Separate-identity async validation, deadline, validator-owned evidence, Finding proof gate | Distributed replay, remediation, continuous retest |
+| Replay and artifacts | Deterministic state fingerprinting and SHA-256 content-addressed artifacts | Replicated audit and tenant-isolated object storage |
+| Evaluation | Resettable lab registry, precision/recall/reproduction/resource metrics | Distributed regression and benchmark service |
+| Dataset governance | Provenance, licensing, integrity, split-leakage and secret checks | Reviewed dataset registry and training pipeline |
 | XIC research | Configuration, data collection, tokenizer assets, interfaces | Reproducible post-training, evaluation, inference, Coordinator integration |
 | Website | React/Flask prototype | Authenticated enterprise product surface |
 
@@ -268,8 +271,16 @@ code.
 │   │   ├── graphs/            # Asset Graph, Exploration Graph, DualGraphMemory
 │   │   ├── microvm/           # Per-task micro-VM lease and lifecycle
 │   │   ├── model_routing/     # Single, dual, policy, switching, fallback routing
-│   │   ├── solvers/           # Ephemeral Solver task and lifecycle contracts
+│   │   ├── solvers/           # Ephemeral Solver contracts and bounded supervisor
 │   │   ├── validation/        # Evidence, replay verdict, Finding proof gate
+│   │   ├── schemas/           # Versioned event, command, observation envelopes
+│   │   ├── storage/           # Event log, snapshots, content-addressed artifacts
+│   │   ├── scheduler/         # Information gain, budgets, task leases
+│   │   ├── replay/            # Deterministic recovery and fingerprints
+│   │   ├── evaluation/        # Resettable labs and metric reports
+│   │   ├── datasets/          # Provenance, licensing, integrity, secret checks
+│   │   ├── authorization/     # Short-lived signed capability tokens
+│   │   ├── execution/         # Fail-closed dispatch gateway
 │   │   ├── orchestrator.py    # Current deterministic Coordinator loop
 │   │   ├── scope.py           # Fail-closed authorization engine
 │   │   └── event_bus.py       # Current event-driven control plane

@@ -1,14 +1,23 @@
 from __future__ import annotations
 
+from collections.abc import Callable
+
 from .models import ModelDescriptor, RouteRequest, RouteSelection, RoutingPolicy
 
 
 class ModelRouter:
     """Selects a compatible model for single, dual, or role-policy deployments."""
 
-    def __init__(self, models: tuple[ModelDescriptor, ...], policy: RoutingPolicy) -> None:
+    def __init__(
+        self,
+        models: tuple[ModelDescriptor, ...],
+        policy: RoutingPolicy,
+        *,
+        availability: Callable[[str], bool] | None = None,
+    ) -> None:
         self._models = {model.model_id: model for model in models}
         self.policy = policy
+        self.availability = availability or (lambda _: True)
 
     def select(self, request: RouteRequest) -> RouteSelection:
         ordered_ids = self._ordered_candidates(request)
@@ -48,10 +57,10 @@ class ModelRouter:
         ordered = ((preferred,) if preferred else ()) + configured + remaining
         return tuple(dict.fromkeys(ordered))
 
-    @staticmethod
-    def _compatible(model: ModelDescriptor, request: RouteRequest) -> bool:
+    def _compatible(self, model: ModelDescriptor, request: RouteRequest) -> bool:
         return (
             model.enabled
+            and self.availability(model.model_id)
             and request.role in model.roles
             and request.required_capabilities <= model.capabilities
             and model.context_window >= request.minimum_context

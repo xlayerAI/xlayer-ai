@@ -61,6 +61,11 @@ It can spawn or retire Solvers, provision execution, switch model routes, reques
 replan after new evidence, pause, or stop. Models may propose decisions; deterministic control
 code decides whether those decisions are allowed.
 
+The current durable runtime stores every mission transition in an append-only SQLite event log,
+deduplicates retries by idempotency key, periodically saves hash-verified snapshots, and rebuilds
+the same projection after process restart. Full-log replay and snapshot-plus-tail replay produce a
+canonical state fingerprint for regression and audit comparison.
+
 ### Ephemeral Solver swarm
 
 [Solvers](src/xlayer_offensive_ai/solvers/README.md) are generated for the task that exists now.
@@ -169,16 +174,21 @@ from production integrations that remain under development.
 
 | Area | Present now | Production target |
 | --- | --- | --- |
-| Authorization | JSON scope policy, fail-closed URL/IP checks, request budget | Signed policies, capability tokens, tenant controls |
+| Authorization | Scope policy plus signed task/capability tokens and fail-closed execution gateway | Signed engagement policies, tenant controls, secret broker |
 | Events | Async in-process event bus and lifecycle events | NATS JetStream, durable consumers, replay |
-| Coordinator | Deterministic orchestration and Global View contract | Persistent model-driven planning and scheduling |
-| Graphs | In-memory Asset/Exploration separation and revision tracking | Durable distributed graph and artifact linkage |
-| Solvers | Typed task/result envelopes and retirement lifecycle | Dynamic parallel agent processes |
+| Durable state | Versioned envelopes, SQLite log, verified snapshots, deterministic replay | Replicated event and snapshot services |
+| Coordinator | Event-sourced mission runtime, recovery, Global View contract | Persistent model-driven planning and distributed scheduling |
+| Graphs | In-memory and SQLite Asset/Exploration stores, optimistic revisions, contradiction audit | Distributed graph and artifact linkage |
+| Solvers | Concurrent bounded supervisor, typed results, leases, timeout, retirement | Distributed ephemeral agent processes |
 | Attack Machine | Authorized request/result contracts | Scheduler, JIT tools, execution and artifact services |
 | Micro-VM | Validated lease and lifecycle state machine | Strong isolation backend and scoped egress |
 | Browser | Typed context, capture, state-delta, and replay contracts | Custom Chromium/direct-CDP runtime |
-| Model routing | Role/capability routing, fallback, and runtime switch | Health, quality, latency, cost, and residency routing |
-| Validation | Evidence bundle, verdict, Finding, and proof gate | Independent replay service and continuous retest |
+| Model routing | Role/capability routing, telemetry, circuit breaker, fallback, runtime switch | Quality and residency-aware routing |
+| Validation | Separate-identity async validation, deadline, validator evidence, Finding proof gate | Distributed replay service and continuous retest |
+| Scheduling | Information-gain ranking, atomic budgets, renewable task leases | Distributed priority queues and reservation service |
+| Artifacts | SHA-256 content-addressed local store with verified reads | Encrypted tenant-isolated object storage |
+| Evaluation | Resettable labs, quality/resource metrics, deterministic reports | Distributed benchmark and regression service |
+| Datasets | Provenance/license manifests, split leakage checks, secret scanning | Reviewed ingestion and dataset registry |
 
 ## Repository layout
 
@@ -193,6 +203,14 @@ xlayer-offensive-ai/
 │   ├── browser/           # Direct-CDP browser state contracts
 │   ├── model_routing/     # Single, dual, role-policy, switching, fallback
 │   ├── validation/        # Independent replay verdict and Finding gate
+│   ├── schemas/           # Versioned event, command, observation envelopes
+│   ├── storage/           # SQLite log/snapshots and hashed artifacts
+│   ├── scheduler/         # Information gain, budgets, and task leases
+│   ├── replay/            # Deterministic recovery and state fingerprinting
+│   ├── evaluation/        # Resettable labs and metric reports
+│   ├── datasets/          # Provenance, licensing, integrity, secret scans
+│   ├── authorization/     # Short-lived signed capability tokens
+│   ├── execution/         # Scope/lease/revision/budget dispatch gateway
 │   ├── workers/           # Current non-destructive worker interface
 │   ├── orchestrator.py    # Current deterministic event loop
 │   ├── scope.py           # Fail-closed authorization engine
@@ -242,6 +260,28 @@ xlayer-offensive run \
 
 The demo is deliberately limited to a local server. It emits lifecycle and observation events
 and does not implement the production execution capabilities described above.
+
+### Durable runtime API
+
+```python
+from xlayer_offensive_ai.coordinator import PersistentCoordinatorRuntime
+from xlayer_offensive_ai.storage import SQLiteEventStore, SQLiteSnapshotStore
+
+events = SQLiteEventStore("xlayer-runtime.db")
+snapshots = SQLiteSnapshotStore("xlayer-runtime.db")
+runtime = PersistentCoordinatorRuntime("mission-001", events, snapshots)
+runtime.start("engagement-001", budgets={"requests": 100, "actions": 25})
+runtime.set_status("active", key="mission-001:active")
+runtime.spawn_solver("solver-001", key="solver-001:spawn")
+```
+
+Rebuild and fingerprint a recorded mission:
+
+```bash
+xlayer-offensive replay \
+  --database xlayer-runtime.db \
+  --mission mission-001
+```
 
 ## Engineering documents
 

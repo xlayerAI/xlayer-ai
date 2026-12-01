@@ -1,5 +1,25 @@
 # XLayer Continuous Offensive AI Architecture
 
+## Durable control-plane implementation
+
+The executable control plane uses versioned event, command, and observation envelopes. Mission
+events are appended atomically to a SQLite log with a sequence scoped to each mission. Stable
+idempotency keys turn delivery retries into no-ops and reject attempts to reuse the same key for
+different content.
+
+The Persistent Coordinator reduces those ordered events into one mission projection. Periodic
+snapshots include the applied sequence and a SHA-256 hash of canonical state. Recovery verifies the
+snapshot, applies the remaining event tail, and refuses unknown schemas, unsupported event kinds,
+non-contiguous sequences, revision rollback, or budget underflow.
+
+The same log can be fully replayed from sequence zero. Full replay and snapshot-plus-tail replay
+must yield the same canonical state fingerprint. Immutable artifacts use content-addressed SHA-256
+paths and are verified on every read.
+
+Local scheduling primitives rank dependency-ready work by information gain per bounded cost,
+reserve multiple budgets atomically, and assign renewable single-owner task leases. Future NATS,
+distributed scheduler, graph, and object-storage adapters must preserve these invariants.
+
 ## 1. System objective
 
 XLayer is a continuous, event-driven autonomous offensive-security system for explicitly
